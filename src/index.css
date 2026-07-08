@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+:root {
+  /* Named palette */
+  --twilight: #3F4C7C;
+  --periwinkle: #6E79AD;
+  --lavender: #A99BBE;
+  --blush: #E3A7BB;
+  --coral: #E9A69C;
+  --peach: #F1CDA6;
+  --plum: #322C4A;
+  --moon: #F4EFE5;
+
+  /* Semantic aliases (keep component names stable, new values) */
+  --ink: var(--plum);
+  --navy: var(--twilight);
+  --panel: #3A3355;
+  --gold: var(--peach); /* warm highlight */
+  --gold-soft: var(--coral);
+  --rose: var(--blush);
+  --sky: var(--periwinkle);
+  --paper: var(--moon);
+  --muted: rgba(244, 239, 229, 0.72);
+  --faint: rgba(244, 239, 229, 0.45);
+}
+
+/* #top is transparent so the fixed twilight video/image behind it shows
+   through the translucent section washes below. */
+.page-bg {
+  background: transparent;
+}
+
+/* Dreamy twilight sections — translucent tinted washes layered over the
+   fixed twilight scene. Each keeps ~80% plum/twilight tint for text
+   contrast, plus a soft palette bloom so every section has its own mood
+   while the scene glows through the liquid glass. */
+.sec-noise {
+  background:
+    radial-gradient(60% 55% at 28% 20%, rgba(110, 121, 173, 0.20), transparent 70%),
+    linear-gradient(180deg, rgba(50, 44, 74, 0.88), rgba(50, 44, 74, 0.82));
+}
+.sec-features {
+  background:
+    radial-gradient(55% 45% at 14% 16%, rgba(110, 121, 173, 0.22), transparent 70%),
+    radial-gradient(50% 50% at 86% 30%, rgba(169, 155, 190, 0.18), transparent 70%),
+    linear-gradient(180deg, rgba(63, 76, 124, 0.80), rgba(50, 44, 74, 0.84));
+}
+.sec-how {
+  background:
+    radial-gradient(55% 45% at 82% 14%, rgba(169, 155, 190, 0.22), transparent 70%),
+    radial-gradient(52% 45% at 10% 62%, rgba(227, 167, 187, 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(50, 44, 74, 0.84), rgba(63, 76, 124, 0.80));
+}
+.sec-pricing {
+  background:
+    radial-gradient(55% 50% at 50% 16%, rgba(241, 205, 166, 0.18), transparent 70%),
+    radial-gradient(50% 48% at 12% 78%, rgba(227, 167, 187, 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(63, 76, 124, 0.80), rgba(50, 44, 74, 0.85));
+}
+.sec-faq {
+  background:
+    radial-gradient(50% 45% at 86% 20%, rgba(110, 121, 173, 0.20), transparent 70%),
+    radial-gradient(55% 50% at 14% 82%, rgba(169, 155, 190, 0.18), transparent 72%),
+    linear-gradient(180deg, rgba(50, 44, 74, 0.84), rgba(63, 76, 124, 0.80));
+}
+.sec-footer {
+  background: linear-gradient(180deg, rgba(50, 44, 74, 0.88), rgba(50, 44, 74, 0.96));
+}
+
+/* Fixed dreamy background layer behind the body. Two stacked video copies
+   cross-dissolve at the loop point so the seam reads as smooth. */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-scene-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 900ms ease-in-out;
+}
+
+/* Warm gradient on the one italic emphasis word per heading */
+.section-heading em {
+  background: linear-gradient(100deg, var(--peach) 0%, var(--coral) 50%, var(--blush) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+body,
+#root {
+  margin: 0;
+  font-family: 'Instrument Serif', serif;
+}
+
+/* Fallback behind the fixed scene while it loads */
+body {
+  background-color: var(--plum);
+}
+
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%, rgba(255, 255, 255, 0.45) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Gold-boosted glass border (Pro pricing card).
+   box-shadow here must include the inset since .liquid-glass's own
+   box-shadow sits later in the cascade and would otherwise win. */
+.liquid-glass.glass-gold::before {
+  background: linear-gradient(180deg,
+    rgba(241, 205, 166, 0.75) 0%, rgba(233, 166, 156, 0.25) 25%,
+    rgba(241, 205, 166, 0.05) 50%, rgba(233, 166, 156, 0.25) 75%,
+    rgba(241, 205, 166, 0.75) 100%);
+}
+
+.liquid-glass.glass-gold {
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    0 0 44px -8px rgba(241, 205, 166, 0.40);
+}
+
+/* Feature-card gold glow on hover (same cascade reason) */
+.liquid-glass.glow-hover {
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.liquid-glass.glow-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    0 0 30px -6px rgba(241, 205, 166, 0.38);
+}
+
+.text-2xl ,.text-xl
+{
+  font-family: '"Noto Serif", serif';
+}
+
+@keyframes train-bob {
+  0%, 100% { transform: translateY(0) scale(1.03); }
+  50% { transform: translateY(-6px) scale(1.03); }
+}
+
+.animate-train-bob {
+  animation: train-bob 3s ease-in-out infinite;
+}
+
+/* Slow drifting gold glow for the Noise section */
+@keyframes gold-drift {
+  0%, 100% { transform: translate(-8%, -6%) scale(1); }
+  50% { transform: translate(8%, 6%) scale(1.15); }
+}
+
+.animate-gold-drift {
+  animation: gold-drift 20s ease-in-out infinite;
+}
+
+/* Shared scroll-reveal util */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-train-bob,
+  .animate-gold-drift { animation: none; }
+  .reveal {
+    transform: none;
+    transition: opacity 600ms ease;
+  }
+  .reveal.is-visible { transform: none; }
+}
